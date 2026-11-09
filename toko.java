@@ -1,0 +1,91 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+
+public class toko {
+    private String namaToko;
+    private ruangPameran ruangUtama; // COMPOSITION: Toko sepenuhnya memiliki objek RuangPameran
+    // AGGREGATION: Toko memiliki daftar sepeda.
+    private ArrayList<Sepeda> daftarSepeda; 
+    private HashMap<String, Pelanggan> dataPelanggan;
+
+    public toko(String namaToko) {
+        this.namaToko = namaToko;
+        // Instansiasi Composition internal dalam constructor
+        this.ruangUtama = new ruangPameran("Showroom Utama FIXFIX", 50);
+        this.daftarSepeda = new ArrayList<>();
+        this.dataPelanggan = new HashMap<>();
+    }
+
+    public void bukaToko() {
+        System.out.println("Toko " + namaToko + " dibuka.");
+        ruangUtama.bukaRuagan();
+    }
+
+    public void tambahSepeda(Sepeda sepeda) {
+        daftarSepeda.add(sepeda);
+        System.out.println("Sepeda " + sepeda.getNama() + " berhasil ditambahkan ke toko.");
+    }
+
+    public void lihatSemuaSepeda() {
+        if (daftarSepeda.isEmpty()) {
+            System.out.println("Belum ada sepeda yang tersedia.");
+            return;
+        }
+
+        for (int i = 0; i < daftarSepeda.size(); i++) {
+            System.out.println("\nSepeda ke-" + (i + 1));
+            daftarSepeda.get(i).tampilkanInfo();
+            daftarSepeda.get(i).panduanPerawatan();
+
+            if (daftarSepeda.get(i) instanceof servis) {
+                ((servis) daftarSepeda.get(i)).servisRutin();
+            }
+            if (daftarSepeda.get(i) instanceof ujiCoba) {
+                ((ujiCoba) daftarSepeda.get(i)).ujiCobaLintasan();
+            }
+        }
+    }
+
+    public void cariSepeda(String nama) throws tokoSepedaException {
+        System.out.println("Mencari Sepeda dengan Nama: " + nama);
+        boolean ditemukan = false;
+        for (Sepeda s : daftarSepeda) {
+            if (s.cariSepeda(nama)) {
+                System.out.println("Sepeda ditemukan:");
+                s.tampilkanInfo();
+                ditemukan = true;
+            }
+        }
+        if (!ditemukan) {
+            throw new tokoSepedaException("Gagal: Sepeda dengan nama '" + nama + "' tidak terdaftar.");
+        }
+    }
+
+    public void tambahPelanggan(Pelanggan p) {
+        dataPelanggan.put(p.getIdPelanggan(), p);
+        System.out.println("Berhasil menambahkan anggota!");
+    }
+
+    public void cariPelanggan(String id) {
+        if (dataPelanggan.containsKey(id)) {
+            System.out.println("Ditemukan! Nama: " + dataPelanggan.get(id).getNama());
+        } else {
+            System.out.println("Pelanggan dengan ID tersebut tidak terdaftar.");
+        }
+    }
+
+    public void lihatSemuaPelanggan() {
+        System.out.println("Total Pelanggan Terdaftar: " + dataPelanggan.size());
+        for (Pelanggan p : dataPelanggan.values()) {
+            System.out.println("- ID: " + p.getIdPelanggan() + " | Nama: " + p.getNama());
+        }
+    }
+
+    // Getter pendukung untuk Relasi Association
+    public Pelanggan getPelanggan(String id) { return dataPelanggan.get(id); }
+    public Sepeda getSepedaInt(int index) { return daftarSepeda.get(index); }
+    public int getJumlahSepeda() { return daftarSepeda.size(); }
+    public void hapusSepeda(int index) { daftarSepeda.remove(index); }
+
+
+}
