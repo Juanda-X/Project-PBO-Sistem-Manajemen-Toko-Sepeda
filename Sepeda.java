@@ -1,7 +1,10 @@
 import java.text.NumberFormat;
 import java.util.Locale;
+import java.io.Serializable;
 
-public abstract class Sepeda {
+public abstract class Sepeda implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String nama;
     private String merk;
     private double harga;

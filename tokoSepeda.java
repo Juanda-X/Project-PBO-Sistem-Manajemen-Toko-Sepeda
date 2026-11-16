@@ -1,11 +1,17 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.IOException;
 
 public class tokoSepeda {
     private static ArrayList<Sepeda> daftarSepeda = new ArrayList<>();
-
     private static HashMap<String, String> dataPelanggan = new HashMap<>();
+    private static toko tokoFIXFIX;
 
     // Method pembelian sepeda dengan parameter Superclass Sepeda
     public static boolean prosesPembelianOffline(Sepeda sepeda, int jumlahSepedaDibeli) {
@@ -73,6 +79,51 @@ public class tokoSepeda {
         throw new tokoSepedaException("Sepeda Tidak Ditemukan.");
     }
 
+    public static void simpanDataKeFile() {
+        try {
+            FileOutputStream fileKeluar = new FileOutputStream("data_toko.dat");
+            ObjectOutputStream objekKeluar = new ObjectOutputStream(fileKeluar);
+
+            objekKeluar.writeObject(tokoFIXFIX); //Menyimpan objek toko
+            objekKeluar.writeObject(daftarSepeda); //Menimpan daftar sepeda
+            objekKeluar.writeObject(dataPelanggan); //Menyimapan data pelanggan
+            objekKeluar.close();
+
+            System.out.println("Data Toko Berhasil Disimpan.");
+            System.out.println("File: data_toko.dat");
+        } catch (IOException e) {
+            System.out.println("Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    @SuppressWarnings ("unchecked")
+    public static boolean muatDataDariFile() {
+        File file = new File("data_toko.dat");
+
+        if (!file.exists()) {
+            System.out.println("File data tidak tersedia.");
+            return false;
+        }
+
+        try {
+            FileInputStream fileMasuk = new FileInputStream(file);
+            ObjectInputStream objekMasuk = new ObjectInputStream(fileMasuk);
+
+            tokoFIXFIX = (toko) objekMasuk.readObject(); //Muat kembali objek toko
+            daftarSepeda = (ArrayList<Sepeda>) objekMasuk.readObject(); //Muat kembali daftar sepeda
+            dataPelanggan = (HashMap<String, String>) objekMasuk.readObject(); //Muat kembali data pelanggan
+            objekMasuk.close();
+
+            System.out.println("Data Toko Berhasil Dimuat.");
+            System.out.println("Jumlah sepeda pada daftar utama: " + daftarSepeda.size());
+            return true;
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Gagal memuat data: " + e.getMessage());
+            return false;
+        }
+    }
+
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         
@@ -82,19 +133,26 @@ public class tokoSepeda {
         System.out.println("Selamat Datang di Toko Sepeda FIXFIX");
         System.out.println("======================================");
 
-        // Inisialisasi Sistem dan Composition
-        toko tokoFIXFIX = new toko("Toko Sepeda FIXFIX");
-        tokoFIXFIX.bukaToko();
 
-
-        // Gunakan method public dari objek tokoFIXFIX (Agregasi)
+    if (!muatDataDariFile()) {
+        System.out.println("Membuat data awal toko...");
+        tokoFIXFIX = new toko("Toko Sepeda FIXFIX");
+        
+        tokoFIXFIX.tambahSepeda(new sepedaLipat("Pasific Noris", "Pasific", 25650000, 3, 700, "MID"));
         tokoFIXFIX.tambahSepeda(new sepedaGunung("Polygon Xtrada", "Polygon", 65000000, 5, 700, "Air Suspension"));
         tokoFIXFIX.tambahSepeda(new sepedaBalap("BXT Full Carbon 700", "BXT", 123550000, 3, "L", 1));
-        tokoFIXFIX.tambahSepeda(new sepedaLipat("Pasific Noris", "Pasific", 25650000, 3, 700, "MID"));
 
+        // Data Awal Pelanggan
         tokoFIXFIX.tambahPelanggan(new Pelanggan("KIW01", "Jo Jahyun"));
         tokoFIXFIX.tambahPelanggan(new Pelanggan("KIW02", "Vinny Hong"));
         tokoFIXFIX.tambahPelanggan(new Pelanggan("KIW03", "Kwon Hyuk"));
+
+    } else {
+        System.out.println("Data sebelumnya berhasil dipulihkan.");
+    }
+
+    tokoFIXFIX.bukaToko();
+    simpanDataKeFile();
 
         while (running) {
             System.out.println("\n  === Menu Utama Toko Sepeda FIXFIX ===  ");

@@ -1,7 +1,10 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.io.Serializable;
 
-public class toko {
+public class toko implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String namaToko;
     private ruangPameran ruangUtama; // COMPOSITION: Toko sepenuhnya memiliki objek RuangPameran
     // AGGREGATION: Toko memiliki daftar sepeda.
