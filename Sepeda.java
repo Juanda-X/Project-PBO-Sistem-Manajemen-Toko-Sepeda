@@ -1,6 +1,7 @@
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public abstract class Sepeda implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -9,6 +10,10 @@ public abstract class Sepeda implements Serializable {
     private String merk;
     private double harga;
     private int stok;
+    private String kategori = "Umum";
+    private LocalDate tanggalMasuk;
+    private String catatan = "-";
+    private boolean tersedia = true;
 
     private static int totalSepeda = 0;
 
@@ -76,6 +81,28 @@ public abstract class Sepeda implements Serializable {
     public boolean cariSepeda(int stok) {
         return this.stok == stok;
     }
+
+    public String getKategori() { return (kategori == null) ? "Umum" : kategori; }
+    public void setKategori(String kategori) { this.kategori = kategori; }
+
+    public LocalDate getTanggalMasuk() { return tanggalMasuk; }
+    public void setTanggalMasuk(LocalDate tanggalMasuk) { this.tanggalMasuk = tanggalMasuk; }
+
+    public String getCatatan() { return (catatan == null || catatan.isBlank()) ? "-" : catatan; }
+    public void setCatatan(String catatan) { this.catatan = catatan; }
+
+    public boolean isTersedia() { return tersedia; }
+    public void setTersedia(boolean tersedia) { this.tersedia = tersedia; }
+
+public String getDetailLengkap() {
+    String tgl = (tanggalMasuk != null) ? tanggalMasuk.toString() : "-";
+    String status = tersedia ? "Tersedia untuk dijual" : "Tidak tersedia / Pre-order";
+    return getInfoTeks()
+            + "\nKategori      : " + getKategori()
+            + "\nTanggal Masuk : " + tgl
+            + "\nStatus        : " + status
+            + "\nCatatan       : " + getCatatan();
+}
 
 // Override Oleh Subclass
     public void tampilkanInfo() {

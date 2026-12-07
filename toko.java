@@ -1,6 +1,9 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.io.Serializable;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 public class toko implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -125,6 +128,49 @@ public class toko implements Serializable {
 
 public int getJumlahJenisSepeda() {
     return (daftarSepeda != null) ? daftarSepeda.size() : 0;
+}
+
+public String getNamaToko() { return namaToko; }
+public void setNamaToko(String namaToko) { this.namaToko = namaToko; }
+
+public boolean isIdPelangganTerdaftar(String id) {
+    return dataPelanggan.containsKey(id);
+}
+
+public ArrayList<Sepeda> getDaftarSepeda() {
+    return this.daftarSepeda;
+}
+
+public ArrayList<Pelanggan> getDaftarPelanggan() {
+    return new ArrayList<>(this.dataPelanggan.values());
+}
+
+public Sepeda cariSepedaObjek(String nama) throws tokoSepedaException {
+    if (nama == null || nama.trim().isEmpty()) {
+        throw new tokoSepedaException("Nama sepeda tidak boleh kosong.");
+    }
+    for (Sepeda s : daftarSepeda) {
+        if (s.cariSepeda(nama.trim())) {
+            return s;
+        }
+    }
+    throw new tokoSepedaException("Sepeda dengan nama '" + nama + "' tidak ditemukan.");
+}
+
+public String bacaLogTransaksiTeks() {
+    File fileLog = new File("log_transaksi.txt");
+    if (!fileLog.exists()) {
+        return "Belum ada catatan transaksi pada log_transaksi.txt.";
+    }
+    StringBuilder sb = new StringBuilder();
+    try (Scanner mesinBaca = new Scanner(fileLog)) {
+        while (mesinBaca.hasNextLine()) {
+            sb.append(mesinBaca.nextLine()).append("\n");
+        }
+    } catch (FileNotFoundException e) {
+        return "Gagal membaca file log: " + e.getMessage();
+    }
+    return sb.toString();
 }
 
 }
