@@ -91,4 +91,40 @@ public class toko implements Serializable {
     public void hapusSepeda(int index) { daftarSepeda.remove(index); }
 
 
+    public String getSemuaSepedaTeks() {
+        if (daftarSepeda == null || daftarSepeda.isEmpty()) {
+            return "Belum ada sepeda yang tersedia.";
+        }
+
+        StringBuilder info = new StringBuilder();
+        for (int i = 0; i < daftarSepeda.size(); i++) {
+            info.append(i + 1).append(". ").append(daftarSepeda.get(i).getInfoTeks()).append("\n");
+        }
+        return info.toString();
+    }
+
+    public String cariSepedaLiveTeks(String kataKunci) {
+    if (kataKunci == null || kataKunci.trim().isEmpty()) {
+        return getSemuaSepedaTeks();
+    }
+    StringBuilder sb = new StringBuilder();
+    int nomor = 1;
+    String key = kataKunci.trim().toLowerCase();
+    for (Sepeda s : daftarSepeda) {
+        if (s.getMerk().toLowerCase().contains(key) || s.getMerk().toLowerCase().contains(key)) {
+            sb.append(nomor++).append(". ")
+              .append(s.getInfoTeks())
+              .append("\n");
+        }
+    }
+    if (sb.length() == 0) {
+        return "Tidak ada sepeda yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+    }
+    return sb.toString();
+}
+
+public int getJumlahJenisSepeda() {
+    return (daftarSepeda != null) ? daftarSepeda.size() : 0;
+}
+
 }

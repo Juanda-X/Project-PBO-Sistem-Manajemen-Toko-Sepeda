@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        
+        
+
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}",
+            "vmArgs": "--module-path \"C:\\openjfx-27.0.1.1\\javafx-sdk-27.0.1.1\\lib\" --add-modules javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "tokoSepeda",
+            "request": "launch",
+            "mainClass": "tokoSepeda",
+            "projectName": "Project OOP_bba51711",
+            "vmArgs": "--module-path \"C:\\openjfx-27.0.1.1\\javafx-sdk-27.0.1.1\\lib\" --add-modules javafx.controls,javafx.fxml"
+        }
+    ]
+}

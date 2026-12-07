@@ -32,4 +32,9 @@ public void ujiCobaLintasan() {
     System.out.println("Uji Coba: Sepeda diuji coba untuk penyesuaian kalibrasi sepeda.");
 }
 
+@Override 
+public String getInfoTeks() {
+    return String.format("Nama: %s, Merk: %s, Harga: Rp. %.2f, Stok: %d, Ukuran Frame: %s, Jumlah Gear: %d", getNama(), getMerk(), getHarga(), getStok(), ukuranFrame, jumlahGear);
+}
+
 }

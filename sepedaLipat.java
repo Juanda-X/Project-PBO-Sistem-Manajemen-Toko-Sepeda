@@ -26,4 +26,8 @@ public void ujiCobaLintasan() {
     System.out.println("Uji Coba: Uji pada mekanisme buka tutup pada sepeda lipat.");
 }
 
+@Override
+public String getInfoTeks() {
+    return String.format("Nama: %s, Merk: %s, Harga: Rp. %.2f, Stok: %d, Ukuran Roda: %d, Mekanisme Lipat: %s", getNama(), getMerk(), getHarga(), getStok(), ukuranRoda, mekanismeLipat);
+}
 }

@@ -1,3 +1,9 @@
 [OFFLINE] Sepeda: BXT Full Carbon 700 | Jumlah: 1 Unit
 [ASOSIASI - Online (Poltak Star)] Pelanggan: Jo Jahyun (KIW01) | Sepeda: BXT Full Carbon 700 | Jumlah: 1 unit
 [ASOSIASI - Offline] Pelanggan: Kwon Hyuk (KIW03) | Sepeda: Pasific Noris | Jumlah: 2 unit
+[ASOSIASI - Offline] Pelanggan: Vinny Hong (KIW02) | Sepeda: Pasific Noris | Jumlah: 1 unit
+[ASOSIASI - Offline] Pelanggan: Jo Jahyun (KIW01) | Sepeda: Pasific Noris | Jumlah: 1 unit
+[ASOSIASI - Offline] Pelanggan: Kwon Hyuk (KIW03) | Sepeda: Pasific Noris | Jumlah: 1 unit
+[OFFLINE] Sepeda: Polygon Xtrada | Jumlah: 2 Unit
+[ASOSIASI - Online (Kampung Baru)] Pelanggan: Shelly Scot (KIW04) | Sepeda: Polygon Xtrada | Jumlah: 1 unit
+[ASOSIASI - Offline] Pelanggan: Jo Jahyun (KIW01) | Sepeda: LOOK 1PX | Jumlah: 1 unit

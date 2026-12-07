@@ -98,4 +98,8 @@ public abstract class Sepeda implements Serializable {
 
     public abstract void panduanPerawatan();
 
+    public String getInfoTeks() {
+        return String.format("Nama: %s, Merk: %s, Harga: Rp. %.2f, Stok: %d", getNama(), getMerk(), getHarga(), getStok());
+    }
+
 }

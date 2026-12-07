@@ -30,4 +30,8 @@ public void servisRutin() {
     System.out.println("Servis: Pengecekan tekanan suspensi hidrolik.");
 }
 
+@Override 
+public String getInfoTeks() {
+    return String.format("Nama: %s, Merk: %s, Harga: Rp. %.2f, Stok: %d, Ukuran Roda: %d, Jenis Suspensi: %s", getNama(), getMerk(), getHarga(), getStok(), ukuranRoda, jenisSuspensi);
+}
 }

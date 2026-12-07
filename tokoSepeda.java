@@ -14,47 +14,7 @@ import java.io.FileNotFoundException;
 public class tokoSepeda {
     private static ArrayList<Sepeda> daftarSepeda = new ArrayList<>();
     private static HashMap<String, String> dataPelanggan = new HashMap<>();
-    private static toko tokoFIXFIX;
-
-    // Method pembelian sepeda dengan parameter Superclass Sepeda
-    public static boolean prosesPembelianOffline(Sepeda sepeda, int jumlahSepedaDibeli) {
-        if (!sepeda.kurangiStok(jumlahSepedaDibeli)) {
-            System.out.println("Proses Pembelian sepeda gagal! Jumlah pembelian tidak valid atau stok tidak mencukupi.");
-            return false;
-        }
-
-        System.out.println(" === Proses Pembelian Sepeda === ");
-        sepeda.tampilkanInfo();
-
-        System.out.println("\nPembelian Sepeda " + sepeda.getNama() 
-        + " sebanyak "+ jumlahSepedaDibeli + " unit" 
-        + ", berhasil dilakukan dan akan segera diposes. Terimakasih sudah berbelanja di toko Sepeda FIXFIX.");
-
-        catatLogTransaksi("[OFFLINE] Sepeda: " + sepeda.getNama() + " | Jumlah: " + jumlahSepedaDibeli + " Unit");
-        return true;
-    }
-
-    public static boolean prosesPembelianOnline(Sepeda sepeda, String alamatPengiriman, int jumlahSepedaDibeli) {
-        if (alamatPengiriman == null || alamatPengiriman.trim().isEmpty()) {
-            System.out.println("Proses pembelian gagal! Alamat pengiriman harus diisi.");
-            return false;
-        }
-
-        if (!sepeda.kurangiStok(jumlahSepedaDibeli)) {
-            System.out.println("Proses Pembelian sepeda gagal! Jumlah pembelian tidak valid atau stok tidak mencukupi.");
-            return false;
-        }
-
-        System.out.println(" === Proses Pembelian Sepeda Online === ");
-        sepeda.tampilkanInfo();
-
-        System.out.println("\nPembelian Sepeda " + sepeda.getNama()
-         + " sebanyak " + jumlahSepedaDibeli +" unit" + ", berhasil dilakukan dan akan segera dikirim ke alamat: " 
-         + alamatPengiriman + ". Terimakasih sudah berbelanja di toko Sepeda FIXFIX.");
-
-         catatLogTransaksi("[OFFLINE] Sepeda: " + sepeda.getNama() + " | Jumlah: " + jumlahSepedaDibeli + " Unit | Alamat: " + alamatPengiriman);
-         return true;
-    }
+    public static toko tokoFIXFIX;
 
     // Jika stok habis, item dihapus dari system
     public static int hapusSepeda(Sepeda[] sepeda, int jumlahSepeda, int indeks) {
@@ -199,12 +159,11 @@ public class tokoSepeda {
             System.out.println("1. Tambah Sepeda");
             System.out.println("2. Tampilkan Semua Sepeda yang Tersedia");
             System.out.println("3. Cari Sepeda");
-            System.out.println("4. Proses Pembelian");
-            System.out.println("5. Proses Pembelian (Asosiasi)");
-            System.out.println("6. Manajemen Data Pelanggan");
-            System.out.println("7. Lihat Riwayat Log Transaksi");
-            System.out.println("8. Simpan & Keluar");
-            System.out.print("Pilih menu (1-8): ");
+            System.out.println("4. Proses Pembelian (Asosiasi)");
+            System.out.println("5. Manajemen Data Pelanggan");
+            System.out.println("6. Lihat Riwayat Log Transaksi");
+            System.out.println("7. Simpan & Keluar");
+            System.out.print("Pilih menu (1-7): ");
 
             int pilihan = input.nextInt();
             input.nextLine();
@@ -318,45 +277,18 @@ public class tokoSepeda {
                     }
                     break;
                 
-                case 4:
-                    if (tokoFIXFIX.getJumlahSepeda() == 0) {
-                        System.out.println("Belum ada sepeda yang tersedia.");
-                    } else {
-                        System.out.println("=== Pilih Sepeda yang Ingin Dibeli ===");
-                        
-                        for (int i = 0; i < tokoFIXFIX.getJumlahSepeda(); i++) {
-                            Sepeda s = tokoFIXFIX.getSepedaInt(i);
-                            System.out.println((i + 1) + ". " + s.getNama() + " (Stok: " + s.getStok() + ")");
-                        }
-
-                        System.out.print("Pilih nomor sepeda yang ingin dibeli: ");
-                        int nomorSepeda = input.nextInt();
-                        input.nextLine();
-
-                        if (nomorSepeda >= 1 && nomorSepeda <= tokoFIXFIX.getJumlahSepeda()) {
-                            int indeks = nomorSepeda - 1;
-                            Sepeda sepedaDipilih = tokoFIXFIX.getSepedaInt(indeks);
-
-                            System.out.print("Masukkan jumlah sepeda yang ingin dibeli: ");
-                            int jumlahSepedaDibeli = input.nextInt();
-                            input.nextLine();
-
-                            if (prosesPembelianOffline(sepedaDipilih, jumlahSepedaDibeli)) {
-                                if (sepedaDipilih.getStok() == 0) {
-                                    tokoFIXFIX.hapusSepeda(indeks);
-                                    System.out.println("Stok habis, sepeda dihapus dari daftar");
-                                }
-                            } 
-
-                        } else {
-                            System.out.println("Nomor sepeda tidak valid.");
-                        }
-                    }
-                    break;
-
-                case 5: // Asosiasi
+                case 4: // Asosiasi
                     System.out.println("=== Sistem Pembelian (Asosiasi) ===");
-                    System.out.print("Masukkan ID Pelanggan: ");
+
+                    for (int i = 0; i < tokoFIXFIX.getJumlahSepeda(); i++) {
+                            Sepeda s = tokoFIXFIX.getSepedaInt(i);
+                            System.out.println("\nSepeda ke-" + (i + 1));
+                            s.tampilkanInfo();
+                    }
+                    System.out.println("");
+                    tokoFIXFIX.lihatSemuaPelanggan();  
+
+                    System.out.print("\nMasukkan ID Pelanggan: ");
                     String idPelanggan = input.nextLine();
 
                     Pelanggan pembeli = tokoFIXFIX.getPelanggan(idPelanggan);
@@ -400,7 +332,7 @@ public class tokoSepeda {
                     }
                     break;
 
-                case 6:
+                case 5:
                     System.out.println("\n=== Manajemen Data Pelanggan ===");
                     System.out.println("1. Tambah Data Pelanggan");
                     System.out.println("2. Cari berdasarkan ID Pelanggan");
@@ -430,11 +362,11 @@ public class tokoSepeda {
                     }
                     break;
 
-                case 7:
+                case 6:
                     bacaLogTransaksi();
                     break;
 
-                case 8:
+                case 7:
                     simpanDataKeFile();
                     running = false;
 
